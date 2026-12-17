@@ -1,7 +1,14 @@
 # Lớp sửa trực tiếp, lịch sử và bình luận: hướng dẫn bật cho khách
 
 Trang này đã có sẵn thanh công cụ ở dưới màn hình: **Xem · Sửa · Bình luận · Ý kiến · Thay đổi**.
-Hiện đang ở **chế độ thử** (dữ liệu chỉ lưu trên trình duyệt đang mở). Làm 3 bước dưới để khách và bạn cùng thấy một dữ liệu.
+## Trạng thái hiện tại (đã bật ngày 18/12/2026)
+- **Đã bật dùng chung.** Firebase project `gpv-solution` (tài khoản Google base.vn của người phụ trách), Firestore vùng asia-southeast1, rules trong `firestore.rules` đã Publish, Web app `gpv-solution-web`, `requireCode: true`.
+- **Link web:** https://anhtran-lance.github.io/gpv-solution-design/ (GitHub Pages, repo Public `anhtran-lance/gpv-solution-design`, nhánh `main`). Cập nhật nội dung: chép đè file vào repo rồi push.
+- Dữ liệu nằm dưới `site` = `gia-phong-viet-solution-design-v1` + mã truy cập (băm). Mã truy cập **không ghi trong file nào**; người phụ trách giữ và gửi khách. Quy tắc rules hiện cho phép xoá `edits` và `comments`, không cho xoá `history`; muốn dọn sạch hoàn toàn thì đổi `site`.
+- Đã nghiệm thu trên link thật: sửa chữ đỏ, lịch sử cũ/mới, bình luận, dữ liệu nằm ở Firestore (đọc lại được bằng REST và sau khi xoá dữ liệu cục bộ của trình duyệt). Dữ liệu thử đã dọn bằng cách xoá doc thử và đổi `site`.
+- Lưu ý: repo Public nên ai có link đều **xem** được nội dung; mã truy cập chỉ chặn sửa và bình luận.
+
+Phần "Bật dùng chung" bên dưới là cách làm đã thực hiện, giữ lại để tham khảo khi dựng cho khách khác.
 
 ## Khách dùng như thế nào
 - **Sửa:** bấm "Sửa" → bấm vào đoạn chữ → gõ → Enter để lưu (Esc để huỷ). Đoạn đã sửa hiện **chữ đỏ + vạch đỏ bên trái**.

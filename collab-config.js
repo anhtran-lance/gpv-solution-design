@@ -3,7 +3,7 @@
    - Dán cấu hình Firebase (Project settings → Your apps → Web app) vào firebase để dùng chung giữa nhiều người.
    - requireCode = true: người dùng phải nhập "mã truy cập" trước khi sửa/bình luận; mã này là đường dẫn dữ liệu bí mật (xem HUONG-DAN-COLLAB.md). */
 window.CX_CONFIG = {
-  site: 'gia-phong-viet-solution-design',
+  site: 'gia-phong-viet-solution-design-v1',
   requireCode: true,
   firebase: {
     apiKey: 'AIzaSyDhDU-71spCjlmMywJqCe4YzC-BHGI7HHg',
