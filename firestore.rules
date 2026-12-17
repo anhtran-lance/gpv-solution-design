@@ -1,0 +1,15 @@
+rules_version = '2';
+// Dán toàn bộ nội dung này vào Firebase Console → Firestore Database → Rules → Publish.
+// Dữ liệu nằm dưới sites/{mã}/..., không ai liệt kê được danh sách mã. Mã truy cập (đã băm) chính là đường dẫn bí mật.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sites/{site}/{coll}/{docId} {
+      allow read: if coll in ['edits', 'history', 'comments'];
+      allow create, update: if coll in ['edits', 'history', 'comments']
+        && request.resource.data.keys().size() < 16
+        && request.resource.data.get('html', '').size() < 20000
+        && request.resource.data.get('text', '').size() < 4000;
+      allow delete: if coll in ['edits', 'comments'];
+    }
+  }
+}
